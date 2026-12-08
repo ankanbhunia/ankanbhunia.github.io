@@ -1,0 +1,1024 @@
+---
+layout: null
+permalink: /zeroart/
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <base href="./">
+  <script>
+    // Use the published asset folder after Jekyll builds the page. In a direct
+    // source preview, keep paths relative to this file's neighboring assets.
+    const publishedAssetBase = "{{ '/project_pages/' | relative_url }}";
+    if (publishedAssetBase.startsWith('/') && location.protocol !== 'file:') {
+      document.querySelector('base').href = publishedAssetBase;
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>ZeroART: Towards Unconstrained Articulated 3D Reconstruction</title>
+  <meta name="description" content="ZeroART predicts 3D geometry, part segmentation, kinematic structure, and joint motion from sparse, unposed RGB images. Explore our interactive reconstruction results.">
+  <meta name="author" content="Ankan Bhunia, Changjian Li, Hakan Bilen">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #fff;
+      color: #20242c;
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+    main { max-width: 1440px; margin: 0 auto; padding: 0 32px 64px; }
+    a { color: #275bb1; text-underline-offset: 4px; }
+    .project-header { max-width: 1000px; margin: 0 auto; padding: 80px 0 44px; text-align: center; }
+    h1 { margin: 0; font-size: clamp(30px, 4vw, 48px); font-weight: 650; line-height: 1.18; letter-spacing: -.035em; text-wrap: balance; }
+    .project-name { display: block; margin-bottom: 12px; color: #275bb1; font-size: clamp(44px, 6vw, 68px); font-weight: 800; letter-spacing: -.045em; }
+    .authors { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 28px; margin: 28px 0 8px; padding: 0; list-style: none; font-size: 19px; }
+    .authors a { text-decoration: none; }
+    .authors a:hover { text-decoration: underline; }
+    .affiliation { margin: 0; color: #596170; font-size: 16px; }
+    .project-links { display: flex; justify-content: center; margin-top: 26px; }
+    .project-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 22px; border-radius: 24px; background: #202b3e; color: #fff; font-weight: 600; text-decoration: none; }
+    .project-link:hover { background: #275bb1; }
+    .tldr { margin: 0 auto 20px; padding: 32px; border: 1px solid #dce5f1; border-radius: 20px; background: #f7f9fc; }
+    .tldr h2 { margin: 0; color: #275bb1; font-size: 24px; font-weight: 750; }
+    .tldr .tldr-title { margin: 6px 0 30px; font-size: clamp(22px, 2.5vw, 30px); font-weight: 650; letter-spacing: -.025em; }
+    .tldr-flow { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(150px, .65fr) 28px minmax(0, 1.35fr); align-items: center; gap: 16px; }
+    .tldr-stage { min-width: 0; }
+    .tldr-stage h3 { margin: 0 0 16px; color: #596170; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .tldr-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .tldr-inputs svg { display: block; width: 100%; height: auto; border: 1px solid #dde4ed; border-radius: 10px; background: #fff; }
+    .tldr-inputs figcaption { margin: 8px 0 0; color: #596170; font-size: 13px; font-weight: 500; text-align: center; }
+    .tldr .tldr-note { margin: 12px 0 0; color: #596170; font-size: 14px; text-align: center; }
+    .tldr-arrow { width: 28px; height: 28px; color: #8497b4; }
+    .tldr-model { padding: 20px 12px; border: 1px solid #c8d6eb; border-radius: 12px; background: #fff; color: #275bb1; text-align: center; }
+    .tldr-model svg { display: block; width: 76px; height: 60px; margin: 0 auto 12px; }
+    .tldr-model h3 { margin: 0; color: inherit; font-size: 24px; font-weight: 750; letter-spacing: -.03em; text-transform: none; }
+    .tldr-model p { margin: 6px 0 0; color: #596170; font-size: 13px; line-height: 1.5; }
+    .tldr-outputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .tldr-outputs li { min-width: 0; padding: 16px 8px; border: 1px solid #dde4ed; border-radius: 12px; background: #fff; text-align: center; }
+    .tldr-outputs svg { display: block; width: 100%; max-width: 100px; height: 88px; margin: 0 auto 12px; }
+    .tldr-outputs h4 { margin: 0; font-size: 14px; line-height: 1.4; }
+    .tldr-outputs p { margin: 8px 0 0; color: #596170; font-size: 12px; line-height: 1.5; }
+    .tldr-properties { margin: 0 auto 64px; }
+    .tldr-properties .properties-summary { margin: 0; color: #465164; font-size: 15px; line-height: 1.7; text-align: left; }
+    .properties-summary strong { color: #275bb1; font-weight: 600; }
+    .properties-summary .property-check { display: inline-block; width: 14px; height: 14px; margin: 0 4px 0 0; vertical-align: -2px; }
+    .properties-summary .property-trigger { display: inline; min-height: 0; padding: 2px 0; border: 0; border-radius: 3px; background: transparent; color: inherit; font: inherit; line-height: inherit; text-align: inherit; text-decoration: underline dotted; text-decoration-color: #275bb166; text-underline-offset: 5px; cursor: pointer; }
+    .properties-summary .property-trigger:hover, .properties-summary .property-trigger[aria-expanded="true"] { background: #edf3fc; text-decoration-style: solid; text-decoration-color: currentColor; }
+    .property-popover { position: fixed; inset: auto; width: min(360px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: 0; padding: 36px 20px 20px; overflow: auto; border: 1px solid #dce5f1; border-radius: 14px; background: #fff; color: #20242c; box-shadow: 0 12px 40px #202b3e26, 0 2px 8px #202b3e0d; }
+    .property-popover::backdrop { background: transparent; }
+    .property-popover .property-close { position: absolute; top: 2px; right: 2px; width: 44px; height: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: #596170; font-size: 25px; line-height: 1; cursor: pointer; }
+    .tldr-properties ul { margin: 0; padding: 0; list-style: none; }
+    .tldr-properties li { min-width: 0; text-align: center; }
+    .tldr-properties svg { display: block; width: 100%; max-width: 260px; height: auto; margin: 0 auto 14px; }
+    .tldr-properties h4 { margin: 0; font-size: 15px; line-height: 1.4; }
+    .tldr-properties p { margin: 8px 0 0; color: #596170; font-size: 13px; line-height: 1.5; }
+    .properties-heading { display: flex; align-items: center; gap: 20px; padding: 18px 20px; border: 1px solid #c8d6eb; border-radius: 12px; background: #edf3fc; }
+    .properties-heading .properties-summary { flex: 1; min-width: 0; }
+    .all-properties-toggle { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; min-height: 32px; padding: 0; border: 1px solid #d5ddea; border-radius: 50%; background: #f7f9fc; color: #275bb1; cursor: pointer; }
+    .all-properties-toggle::after { content: ''; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+    .all-properties-toggle:hover { background: #edf3fc; border-color: #9bb4d8; }
+    .all-properties-toggle:focus-visible { outline: 3px solid #548cdd; outline-offset: 3px; }
+    .all-properties-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+    .tldr-properties .all-property-diagrams { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+    .all-property-diagrams li { padding: 16px 14px 20px; border: 1px solid #dce5f1; border-radius: 12px; background: #fff; }
+    .method { margin-top: 24px; }
+    .results { padding-top: 32px; border-top: 1px solid #e3e6eb; scroll-margin-top: 24px; }
+    .results-header { margin-bottom: 28px; padding-left: 18px; border-left: 3px solid #275bb1; }
+    .results h2 { margin: 0 0 8px; font-size: clamp(25px, 3vw, 32px); font-weight: 650; line-height: 1.25; letter-spacing: -.025em; }
+    .intro { margin: 0; color: #596170; font-size: 16px; line-height: 1.7; }
+    .intro strong { color: #283b59; font-weight: 600; }
+    .filters { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; }
+    .filter { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+    select, button { min-height: 44px; border: 1px solid #c8ced8; border-radius: 6px; background-color: #fff; color: inherit; font: inherit; }
+    select {
+      appearance: none;
+      min-width: 210px;
+      padding: 8px 40px 8px 12px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23596170' stroke-width='1.5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+    }
+    button { padding: 8px 16px; cursor: pointer; }
+    button:hover:not(:disabled) { background: #e9edf4; }
+    button:disabled { opacity: .45; cursor: default; }
+    :is(a, select, button, video):focus-visible { outline: 3px solid #548cdd; outline-offset: 3px; }
+    .results-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; scroll-margin-top: 20px; }
+    .summary { margin: 0; color: #596170; }
+    .pagination { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .pagination-bottom { justify-content: center; margin-top: 24px; }
+    .page-info { font-size: 14px; white-space: nowrap; }
+    .empty { padding: 40px 20px; text-align: center; background: #fff; border: 1px solid #dce0e6; border-radius: 12px; }
+    [hidden] { display: none !important; }
+    .folders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+    .folder { display: flex; flex-direction: column; min-width: 0; padding: 20px; border: 1px solid #dce0e6; border-radius: 12px; background: white; }
+    .card-caption { margin: auto 0 0; padding-top: 8px; color: #596170; font-size: 12px; font-weight: 400; text-align: right; }
+    .row-scroll { overflow-x: auto; }
+    .media-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    figure { margin: 0; min-width: 0; }
+    figcaption { margin-bottom: 8px; font-size: 14px; font-weight: 600; }
+    img, video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: contain;
+      background: #fff;
+      border: 1px solid #e3e6eb;
+      border-radius: 6px;
+    }
+    video { cursor: pointer; }
+    .status { display: block; margin-top: 12px; color: #596170; font-size: 14px; }
+    .status:empty { display: none; }
+    @media (max-width: 1000px) {
+      .folders { grid-template-columns: 1fr; }
+      .tldr-flow { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 20px; }
+      .tldr-stage { width: 100%; max-width: 480px; }
+      .tldr-stage h3 { text-align: center; }
+      .tldr-model { max-width: 260px; }
+      .tldr-arrow { transform: rotate(90deg); }
+      .tldr-properties .all-property-diagrams { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .properties-heading { gap: 10px; padding: 14px; }
+      main { padding: 0 16px 40px; }
+      .project-header { padding: 44px 0 32px; }
+      .authors { gap: 8px 20px; font-size: 17px; }
+      .tldr { padding: 20px; }
+      .tldr-properties { margin-bottom: 40px; }
+      .tldr-outputs { gap: 6px; }
+      .tldr-outputs li { padding: 12px 6px; }
+      .tldr-outputs h4 { font-size: 13px; overflow-wrap: anywhere; }
+      .tldr-properties .all-property-diagrams { grid-template-columns: minmax(0, 1fr); }
+      .filter, select { width: 100%; min-width: 0; }
+      .folder { padding: 14px; }
+      .media-row { gap: 12px; min-width: 420px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="project-header">
+      <h1><span class="project-name">ZeroART</span> Towards Unconstrained Articulated 3D Reconstruction</h1>
+      <ul class="authors" aria-label="Authors">
+        <li><a href="{{ '/' | relative_url }}">Ankan Bhunia</a></li>
+        <li><a href="https://enigma-li.github.io/">Changjian Li</a></li>
+        <li><a href="https://homepages.inf.ed.ac.uk/hbilen/">Hakan Bilen</a></li>
+      </ul>
+      <p class="affiliation">University of Edinburgh</p>
+      <div class="method" id="method">
+        <p class="intro"><strong>arXiv / Code / Demo</strong> coming soon.</p>
+      </div>
+      <nav class="project-links" aria-label="Project resources">
+        <a class="project-link" href="{{ '/zeroart/' | relative_url }}#results">Explore results <span aria-hidden="true">&nbsp;↓</span></a>
+      </nav>
+    </header>
+
+    <section class="tldr" aria-labelledby="tldr-heading">
+      <h2 id="tldr-heading">TL;DR</h2>
+      <p class="tldr-title">From images to 3D shape, parts, structure, and motion.</p>
+      <div class="tldr-flow">
+        <div class="tldr-stage">
+          <h3>Input · Two articulation states</h3>
+          <div class="tldr-inputs">
+            <figure>
+              <svg viewBox="0 0 200 200" role="img" aria-label="Schematic of a hinged box with its lid closed" stroke-linejoin="round">
+                <path d="M16 36V16h20m128 0h20v20M16 164v20h20m128 0h20v-20" fill="none" stroke="#dce5f1" stroke-width="2"/>
+                <ellipse cx="100" cy="155" rx="65" ry="12" fill="#f1f5fb"/>
+                <g stroke="#6983a7" stroke-width="2">
+                  <path d="m42 86 58 20v40l-58-20Z" fill="#e7edf6"/>
+                  <path d="m100 106 54-28v40l-54 28Z" fill="#d5e0ef"/>
+                </g>
+                <path d="m42 86 54-28 58 20-54 28Z" fill="#d9e8ff" stroke="#275bb1" stroke-width="2.5"/>
+                <path d="m96 58 58 20" stroke="#95632b" stroke-width="3"/>
+                <circle cx="96" cy="58" r="3" fill="#95632b"/><circle cx="154" cy="78" r="3" fill="#95632b"/>
+                <path d="m72 109 15 5" stroke="#6983a7" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <figcaption>State 0</figcaption>
+            </figure>
+            <figure>
+              <svg viewBox="0 0 200 200" role="img" aria-label="Schematic of the same hinged box with its lid rotated open" stroke-linejoin="round">
+                <path d="M16 36V16h20m128 0h20v20M16 164v20h20m128 0h20v-20" fill="none" stroke="#dce5f1" stroke-width="2"/>
+                <ellipse cx="100" cy="155" rx="65" ry="12" fill="#f1f5fb"/>
+                <g stroke="#6983a7" stroke-width="2">
+                  <path d="m42 86 54-28 58 20-54 28Z" fill="#aebfd5"/>
+                  <path d="m42 86 58 20v40l-58-20Z" fill="#e7edf6"/>
+                  <path d="m100 106 54-28v40l-54 28Z" fill="#d5e0ef"/>
+                </g>
+                <path d="m96 58-18-34 58 20 18 34Z" fill="#d9e8ff" stroke="#275bb1" stroke-width="2.5"/>
+                <path d="m96 58 58 20" stroke="#95632b" stroke-width="3"/>
+                <circle cx="96" cy="58" r="3" fill="#95632b"/><circle cx="154" cy="78" r="3" fill="#95632b"/>
+                <path d="M54 77q-9-29 16-42m-10-1 10 1-2 10" fill="none" stroke="#95632b" stroke-width="2" stroke-linecap="round"/>
+                <path d="m72 109 15 5" stroke="#6983a7" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <figcaption>State 1</figcaption>
+            </figure>
+          </div>
+          <p class="tldr-note">Sparse, unposed RGB images (~4 per state)</p>
+        </div>
+
+        <svg class="tldr-arrow" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 14h23m-8-8 8 8-8 8"/></svg>
+
+        <div class="tldr-stage tldr-model">
+          <svg viewBox="0 0 76 60" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <g opacity=".5"><path d="M10 12 38 8 66 30 38 30 10 12 38 52 66 30M10 30 38 8M10 30h28L10 48 38 52M10 48 38 8M38 30l28 0M38 52 10 30"/></g>
+            <g fill="#fff"><circle cx="10" cy="12" r="4"/><circle cx="10" cy="30" r="4"/><circle cx="10" cy="48" r="4"/><circle cx="38" cy="8" r="4"/><circle cx="38" cy="30" r="4"/><circle cx="38" cy="52" r="4"/><circle cx="66" cy="30" r="5"/></g>
+          </svg>
+          <h3>ZeroART</h3>
+          <p>Feedforward Network</p>
+        </div>
+
+        <svg class="tldr-arrow" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 14h23m-8-8 8 8-8 8"/></svg>
+
+        <div class="tldr-stage">
+          <h3>Output</h3>
+          <ul class="tldr-outputs">
+            <li>
+              <svg viewBox="0 0 100 88" fill="none" stroke="#275bb1" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+                <path d="m50 8 33 18v36L50 80 17 62V26Z" fill="#edf3ff"/>
+                <path d="m17 26 33 18 33-18M50 44v36M50 8v36M17 62l33-18 33 18"/>
+                <path d="m34 17 33 18v36M66 17 33 35v36M17 44l33 18 33-18M34 71V35l33-18" opacity=".35"/>
+              </svg>
+              <h4>3D geometry + part segmentation</h4>
+            </li>
+            <li>
+              <svg viewBox="0 0 100 88" fill="none" stroke="#27806d" stroke-width="2" aria-hidden="true">
+                <path d="M50 19v20H25v24m25-24h25v24"/>
+                <rect x="38" y="5" width="24" height="22" rx="5" fill="#eaf7f2"/>
+                <rect x="13" y="61" width="24" height="22" rx="5" fill="#eaf7f2"/>
+                <rect x="63" y="61" width="24" height="22" rx="5" fill="#eaf7f2"/>
+                <circle cx="25" cy="45" r="4" fill="#fff"/><circle cx="75" cy="45" r="4" fill="#fff"/>
+              </svg>
+              <h4>Kinematic structure</h4>
+              <p>How parts connect</p>
+            </li>
+            <li>
+              <svg viewBox="0 0 100 88" fill="none" stroke="#95632b" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M20 75h63M50 70V18" stroke-dasharray="4 5" opacity=".4"/>
+                <path d="M50 70V28" stroke-width="8" stroke="#efdfc7"/>
+                <path d="m50 70 27-31" stroke-width="8"/>
+                <circle cx="50" cy="70" r="6" fill="#fff"/>
+                <path d="M25 42a30 30 0 0 1 51-23m-1-10 2 12-12-1"/>
+              </svg>
+              <h4>Joint motion</h4>
+              <p>How parts move</p>
+            </li>
+          </ul>
+          <p class="tldr-note">Schematic illustrations of the outputs</p>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="tldr-properties" aria-label="Key properties">
+        <div class="properties-heading">
+        <p class="properties-summary">Our method requires <strong><button class="property-trigger" type="button" aria-expanded="false" aria-controls="property-calibration"><svg class="property-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="3"/><path d="m4 8 3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg>no camera calibration</button></strong>, is <strong><button class="property-trigger" type="button" aria-expanded="false" aria-controls="property-pose"><svg class="property-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="3"/><path d="m4 8 3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg>invariant to global object pose changes</button></strong>, and supports <strong><button class="property-trigger" type="button" aria-expanded="false" aria-controls="property-part-count"><svg class="property-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="3"/><path d="m4 8 3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg>multiple parts with unknown part counts</button></strong> and <strong><button class="property-trigger" type="button" aria-expanded="false" aria-controls="property-hierarchy"><svg class="property-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="3"/><path d="m4 8 3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg>hierarchical articulation</button></strong>.</p>
+        <button class="all-properties-toggle" type="button" aria-expanded="false" aria-controls="all-properties" aria-label="Show all schematics" title="Show all schematics"></button>
+        </div>
+        <div class="all-properties" id="all-properties" hidden>
+          <ul class="all-property-diagrams" aria-label="All property schematics"></ul>
+        </div>
+        <div class="property-popover" popover="manual" role="dialog" aria-label="Property schematic">
+        <button class="property-close" type="button" aria-label="Close schematic">×</button>
+        <ul class="property-diagrams" hidden>
+          <li id="property-calibration" hidden>
+            <svg viewBox="0 0 240 140" role="img" aria-label="Two cameras observe an object from unknown viewpoints, without calibration" stroke-linejoin="round">
+              <path d="m54 53 49 9m-49-9 49 30m82-48-49 27m49-27-49 48" fill="none" stroke="#9bacc4" stroke-width="1.5" stroke-dasharray="4 5"/>
+              <g fill="#edf3ff" stroke="#275bb1" stroke-width="2">
+                <rect x="17" y="40" width="27" height="26" rx="4"/><path d="m44 48 12-7v24l-12-7Z"/>
+                <rect x="197" y="22" width="27" height="26" rx="4"/><path d="m197 30-12-7v24l12-7Z"/>
+                <path d="m120 48 20 11v26l-20 11-20-11V59Z"/><path d="m100 59 20 11 20-11m-20 11v26" fill="none"/>
+              </g>
+              <g fill="#687c98" font-family="system-ui, sans-serif" font-size="18" font-weight="600"><text x="69" y="44">?</text><text x="160" y="29">?</text></g>
+              <g transform="translate(96 108)" stroke="#687c98" stroke-width="1.5">
+                <path d="M5 0H0v22h5m38-22h5v22h-5" fill="none"/>
+                <path d="M10 6h6m8 0h6m8 0h2M10 16h6m8 0h6m8 0h2"/>
+                <path d="m-3 25 54-28" stroke="#b16c45" stroke-width="2.5"/>
+              </g>
+            </svg>
+            <h4>No camera calibration required</h4>
+            <p>Works with uncalibrated RGB images.</p>
+          </li>
+          <li id="property-pose" hidden>
+            <svg viewBox="0 0 240 140" role="img" aria-label="The same articulated object changes its global position and orientation between states" stroke-linejoin="round">
+              <path d="M17 116h91m30 0h86" fill="none" stroke="#dce5f1" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <g transform="translate(20 51)" stroke="#275bb1" stroke-width="2">
+                <path d="m9 17 28-12 30 13-28 13Z" fill="#d9e8ff"/>
+                <path d="m9 17 30 14v29L9 46Z" fill="#e7edf6"/><path d="m39 31 28-13v29L39 60Z" fill="#cbdcf2"/>
+                <path d="m37 5 30 13" stroke="#95632b" stroke-width="3"/>
+              </g>
+              <g transform="translate(153 51) rotate(-22 35 30)" stroke="#275bb1" stroke-width="2">
+                <path d="m9 17 28-12 30 13-28 13Z" fill="#aebfd5"/>
+                <path d="m9 17 30 14v29L9 46Z" fill="#e7edf6"/><path d="m39 31 28-13v29L39 60Z" fill="#cbdcf2"/>
+                <path d="M37 5 28-14 58-1l9 19Z" fill="#d9e8ff"/><path d="m37 5 30 13" stroke="#95632b" stroke-width="3"/>
+              </g>
+              <path d="M98 74h37m-6-6 6 6-6 6M151 35q27-25 52-6m-1-9 2 10-10-1" fill="none" stroke="#95632b" stroke-width="2" stroke-linecap="round"/>
+              <g fill="#687c98" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle"><text x="57" y="134">State 0</text><text x="186" y="134">State 1</text></g>
+            </svg>
+            <h4>Object pose invariant</h4>
+            <p>Global pose can change across states.</p>
+          </li>
+          <li id="property-part-count" hidden>
+            <svg viewBox="0 0 240 140" role="img" aria-label="Several drawers move independently, with the number of parts unknown" stroke-linejoin="round">
+              <path d="M72 25h90v98H72Z" fill="#f1f5fb" stroke="#9bacc4" stroke-width="2"/>
+              <g stroke-width="2">
+                <path d="m49 36 23-11h90l-23 11v22H49Z" fill="#f7e7cc" stroke="#a77a39"/><path d="M49 36h90v22m0-22 23-11" fill="none" stroke="#a77a39"/>
+                <path d="m36 68 36-12h90l-36 12v22H36Z" fill="#d9e8ff" stroke="#275bb1"/><path d="M36 68h90v22m0-22 36-12" fill="none" stroke="#275bb1"/>
+                <path d="m56 100 16-12h90l-16 12v22H56Z" fill="#d9efe6" stroke="#27806d"/><path d="M56 100h90v22m0-22 16-12" fill="none" stroke="#27806d"/>
+                <path d="M85 46h16M72 78h16M92 110h16" stroke="#6983a7" stroke-linecap="round"/>
+              </g>
+              <path d="M39 47H22m5-5-5 5 5 5M26 79H9m5-5-5 5 5 5M46 111H29m5-5-5 5 5 5" fill="none" stroke="#8497b4" stroke-width="1.7" stroke-linecap="round"/>
+              <rect x="177" y="13" width="54" height="29" rx="14" fill="#f1f5fb" stroke="#dce5f1"/>
+              <text x="204" y="33" fill="#275bb1" font-family="system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="middle">K = ?</text>
+            </svg>
+            <h4>Multiple parts, unknown count</h4>
+            <p>Several parts can move; their count is not given.</p>
+          </li>
+          <li id="property-hierarchy" hidden>
+            <svg viewBox="0 0 240 140" role="img" aria-label="A chain of connected moving parts and its parent–child hierarchy" stroke-linejoin="round">
+              <path d="M20 120h100l-9 10H29Z" fill="#e7edf6" stroke="#6983a7" stroke-width="2"/>
+              <path d="M49 117V77" stroke="#275bb1" stroke-width="13" stroke-linecap="round"/>
+              <path d="m49 77 37-29" stroke="#27806d" stroke-width="12" stroke-linecap="round"/>
+              <path d="m86 48 33 14" stroke="#b4813e" stroke-width="10" stroke-linecap="round"/>
+              <g fill="#fff" stroke="#6983a7" stroke-width="2"><circle cx="49" cy="77" r="6"/><circle cx="86" cy="48" r="6"/></g>
+              <path d="M31 70q-5-20 14-27m-9-2 10 1-2 10M86 30q18-9 34 4m-1-9 2 10-10-1" fill="none" stroke="#8497b4" stroke-width="1.7" stroke-linecap="round"/>
+              <g stroke-width="2">
+                <path d="M158 29v30h23v30h23" fill="none" stroke="#9bacc4"/>
+                <rect x="148" y="16" width="20" height="20" rx="4" fill="#d9e8ff" stroke="#275bb1"/>
+                <rect x="171" y="49" width="20" height="20" rx="4" fill="#d9efe6" stroke="#27806d"/>
+                <rect x="194" y="82" width="20" height="20" rx="4" fill="#f7e7cc" stroke="#b4813e"/>
+              </g>
+            </svg>
+            <h4>Supports hierarchical parts</h4>
+            <p>Moving parts can contain other moving parts.</p>
+          </li>
+        </ul>
+        </div>
+    </section>
+
+    <section class="results" id="results" aria-labelledby="results-heading">
+    <header class="results-header">
+    <h2 id="results-heading">Reconstruction results</h2>
+    <p class="intro">We show reconstruction results on <strong>real-world captures</strong> and the <strong>Articraft</strong> and <strong>PartNet Mobility</strong> datasets.</p>
+    </header>
+    <div class="filters" aria-label="Filter examples">
+      <label class="filter" for="dataset-filter">Dataset
+        <select id="dataset-filter">
+          <option value="">All</option>
+          <option value="Real-world captures" selected>Real-world captures</option>
+          <option value="Articraft">Articraft</option>
+          <option value="PartNet Mobility">PartNet Mobility</option>
+        </select>
+      </label>
+      <label class="filter" for="type-filter">Type
+        <select id="type-filter">
+          <option value="">All</option>
+          <option value="Single Part">Single Part</option>
+          <option value="Multiple Parts">Multiple Parts</option>
+          <option value="Hierarchical Parts">Hierarchical Parts</option>
+        </select>
+      </label>
+    </div>
+    <div class="results-bar" id="results-top">
+      <p class="summary" id="results-summary" role="status"></p>
+      <nav class="pagination" aria-label="Example pages">
+        <button type="button" data-page-step="-1" aria-controls="examples">Previous</button>
+        <span class="page-info"></span>
+        <button type="button" data-page-step="1" aria-controls="examples">Next</button>
+      </nav>
+    </div>
+    <ul class="folders" id="examples"></ul>
+    <p class="empty" id="empty-state" hidden>No examples match these filters.</p>
+    <nav class="pagination pagination-bottom" aria-label="Example pages at bottom">
+      <button type="button" data-page-step="-1" aria-controls="examples">Previous</button>
+      <span class="page-info"></span>
+      <button type="button" data-page-step="1" aria-controls="examples">Next</button>
+    </nav>
+    <noscript>Enable JavaScript to view and filter the examples.</noscript>
+    </section>
+  </main>
+
+  <template id="example-template">
+    <li class="folder">
+      <div class="row-scroll">
+        <div class="media-row">
+          <figure>
+            <figcaption>State 0</figcaption>
+            <img data-state="0" alt="State 0" loading="lazy">
+          </figure>
+          <figure>
+            <figcaption>State 1</figcaption>
+            <img data-state="1" alt="State 1" loading="lazy">
+          </figure>
+          <figure>
+            <figcaption>Reconstruction</figcaption>
+            <video autoplay loop muted playsinline preload="metadata" disablepictureinpicture disableremoteplayback role="button" tabindex="0" aria-label="Pause reconstruction"></video>
+            <span class="status" role="status"></span>
+          </figure>
+        </div>
+      </div>
+      <p class="card-caption"><span class="dataset-name"></span> · <span class="object-name"></span></p>
+    </li>
+  </template>
+
+  <!-- Snapshot of metadata.json files within the assets dataset folders. -->
+  <script type="application/json" id="asset-data">
+[
+  {
+    "id": "RW_0001",
+    "path": "assets/real_data/RW_0001",
+    "dataset": "Real-world captures",
+    "type": "Hierarchical Parts",
+    "video": "result.mp4"
+  },
+  {
+    "id": "RW_0002",
+    "path": "assets/real_data/RW_0002",
+    "dataset": "Real-world captures",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "RW_0003",
+    "path": "assets/real_data/RW_0003",
+    "dataset": "Real-world captures",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "RW_0004",
+    "path": "assets/real_data/RW_0004",
+    "dataset": "Real-world captures",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "RW_0005",
+    "path": "assets/real_data/RW_0005",
+    "dataset": "Real-world captures",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "RW_0006",
+    "path": "assets/real_data/RW_0006",
+    "dataset": "Real-world captures",
+    "type": "Hierarchical Parts",
+    "video": "result.mp4"
+  },
+  {
+    "id": "RW_0007",
+    "path": "assets/real_data/RW_0007",
+    "dataset": "Real-world captures",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "RW_0008",
+    "path": "assets/real_data/RW_0008",
+    "dataset": "Real-world captures",
+    "type": "Multiple Parts",
+    "video": "result.mp4"
+  },
+  {
+    "id": "RW_0009",
+    "path": "assets/real_data/RW_0009",
+    "dataset": "Real-world captures",
+    "type": "Multiple Parts",
+    "video": "result.mp4"
+  },
+  {
+    "id": "RW_0010",
+    "path": "assets/real_data/RW_0010",
+    "dataset": "Real-world captures",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "RW_0011",
+    "path": "assets/real_data/RW_0011",
+    "dataset": "Real-world captures",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "RW_0012",
+    "path": "assets/real_data/RW_0012",
+    "dataset": "Real-world captures",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "RW_0013",
+    "path": "assets/real_data/RW_0013",
+    "dataset": "Real-world captures",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "RW_0014",
+    "path": "assets/real_data/RW_0014",
+    "dataset": "Real-world captures",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "RW_0015",
+    "path": "assets/real_data/RW_0015",
+    "dataset": "Real-world captures",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "RW_0016",
+    "path": "assets/real_data/RW_0016",
+    "dataset": "Real-world captures",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "RW_0017",
+    "path": "assets/real_data/RW_0017",
+    "dataset": "Real-world captures",
+    "type": "Multiple Parts",
+    "video": "result.mp4"
+  },
+  {
+    "id": "RW_0019",
+    "path": "assets/real_data/RW_0019",
+    "dataset": "Real-world captures",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "RW_0020",
+    "path": "assets/real_data/RW_0020",
+    "dataset": "Real-world captures",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "RW_0021",
+    "path": "assets/real_data/RW_0021",
+    "dataset": "Real-world captures",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "RW_0022",
+    "path": "assets/real_data/RW_0022",
+    "dataset": "Real-world captures",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "RW_0023",
+    "path": "assets/real_data/RW_0023",
+    "dataset": "Real-world captures",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "RW_0024",
+    "path": "assets/real_data/RW_0024",
+    "dataset": "Real-world captures",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "AC_0001",
+    "path": "assets/articraft_data/AC_0001",
+    "dataset": "Articraft",
+    "type": "Hierarchical Parts",
+    "video": "result.mp4"
+  },
+  {
+    "id": "AC_0002",
+    "path": "assets/articraft_data/AC_0002",
+    "dataset": "Articraft",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "AC_0003",
+    "path": "assets/articraft_data/AC_0003",
+    "dataset": "Articraft",
+    "type": "Hierarchical Parts",
+    "video": "result.mp4"
+  },
+  {
+    "id": "AC_0004",
+    "path": "assets/articraft_data/AC_0004",
+    "dataset": "Articraft",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "AC_0005",
+    "path": "assets/articraft_data/AC_0005",
+    "dataset": "Articraft",
+    "type": "Hierarchical Parts",
+    "video": "result.mp4"
+  },
+  {
+    "id": "AC_0006",
+    "path": "assets/articraft_data/AC_0006",
+    "dataset": "Articraft",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "AC_0007",
+    "path": "assets/articraft_data/AC_0007",
+    "dataset": "Articraft",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "AC_0008",
+    "path": "assets/articraft_data/AC_0008",
+    "dataset": "Articraft",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "AC_0009",
+    "path": "assets/articraft_data/AC_0009",
+    "dataset": "Articraft",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "AC_0010",
+    "path": "assets/articraft_data/AC_0010",
+    "dataset": "Articraft",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "AC_0011",
+    "path": "assets/articraft_data/AC_0011",
+    "dataset": "Articraft",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "AC_0012",
+    "path": "assets/articraft_data/AC_0012",
+    "dataset": "Articraft",
+    "type": "Multiple Parts",
+    "video": "result.mp4"
+  },
+  {
+    "id": "AC_0013",
+    "path": "assets/articraft_data/AC_0013",
+    "dataset": "Articraft",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "AC_0014",
+    "path": "assets/articraft_data/AC_0014",
+    "dataset": "Articraft",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "AC_0015",
+    "path": "assets/articraft_data/AC_0015",
+    "dataset": "Articraft",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "AC_0016",
+    "path": "assets/articraft_data/AC_0016",
+    "dataset": "Articraft",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "AC_0017",
+    "path": "assets/articraft_data/AC_0017",
+    "dataset": "Articraft",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "AC_0018",
+    "path": "assets/articraft_data/AC_0018",
+    "dataset": "Articraft",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "AC_0019",
+    "path": "assets/articraft_data/AC_0019",
+    "dataset": "Articraft",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "AC_0020",
+    "path": "assets/articraft_data/AC_0020",
+    "dataset": "Articraft",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "AC_0021",
+    "path": "assets/articraft_data/AC_0021",
+    "dataset": "Articraft",
+    "type": "Multiple Parts",
+    "video": "result.mp4"
+  },
+  {
+    "id": "AC_0022",
+    "path": "assets/articraft_data/AC_0022",
+    "dataset": "Articraft",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "AC_0023",
+    "path": "assets/articraft_data/AC_0023",
+    "dataset": "Articraft",
+    "type": "Hierarchical Parts",
+    "video": "result.mp4"
+  },
+  {
+    "id": "AC_0024",
+    "path": "assets/articraft_data/AC_0024",
+    "dataset": "Articraft",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "AC_0025",
+    "path": "assets/articraft_data/AC_0025",
+    "dataset": "Articraft",
+    "type": "Multiple Parts",
+    "video": "result.mp4"
+  },
+  {
+    "id": "AC_0026",
+    "path": "assets/articraft_data/AC_0026",
+    "dataset": "Articraft",
+    "type": "Hierarchical Parts",
+    "video": "result.mp4"
+  },
+  {
+    "id": "PM_0001",
+    "path": "assets/partnet_mobility_data/PM_0001",
+    "dataset": "PartNet Mobility",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "PM_0002",
+    "path": "assets/partnet_mobility_data/PM_0002",
+    "dataset": "PartNet Mobility",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "PM_0003",
+    "path": "assets/partnet_mobility_data/PM_0003",
+    "dataset": "PartNet Mobility",
+    "type": "Single Part",
+    "video": "result.mp4"
+  },
+  {
+    "id": "PM_0004",
+    "path": "assets/partnet_mobility_data/PM_0004",
+    "dataset": "PartNet Mobility",
+    "type": "Single Part",
+    "video": "result.mp4"
+  }
+]
+  </script>
+  <script>
+    const assets = JSON.parse(document.getElementById('asset-data').textContent);
+    const propertyTriggers = document.querySelectorAll('.property-trigger');
+    const propertyDiagrams = document.querySelector('.property-diagrams');
+    const propertyPopover = document.querySelector('.property-popover');
+    const propertyClose = document.querySelector('.property-close');
+    const allProperties = document.querySelector('.all-properties');
+    const allPropertiesToggle = document.querySelector('.all-properties-toggle');
+    const allPropertyDiagrams = document.querySelector('.all-property-diagrams');
+    propertyDiagrams.querySelectorAll('li').forEach((card) => {
+      const copy = card.cloneNode(true);
+      copy.removeAttribute('id');
+      copy.hidden = false;
+      allPropertyDiagrams.append(copy);
+    });
+    let activeProperty = null;
+
+    function positionProperty() {
+      if (!activeProperty || !propertyPopover.matches(':popover-open')) return;
+      const anchor = activeProperty.getBoundingClientRect();
+      const width = propertyPopover.offsetWidth;
+      const height = propertyPopover.offsetHeight;
+      const viewportWidth = document.documentElement.clientWidth;
+      const viewportHeight = window.innerHeight;
+      const left = Math.max(12, Math.min(anchor.left + anchor.width / 2 - width / 2, viewportWidth - width - 12));
+      let top = anchor.bottom + 10;
+      if (top + height > viewportHeight - 12) top = anchor.top - height - 10;
+      top = Math.max(12, Math.min(top, viewportHeight - height - 12));
+      propertyPopover.style.left = `${left}px`;
+      propertyPopover.style.top = `${top}px`;
+    }
+
+    function showProperty(selectedTrigger) {
+      activeProperty = selectedTrigger;
+      propertyTriggers.forEach((trigger) => {
+        const expanded = trigger === selectedTrigger;
+        trigger.setAttribute('aria-expanded', String(expanded));
+        document.getElementById(trigger.getAttribute('aria-controls')).hidden = !expanded;
+      });
+      propertyDiagrams.hidden = !selectedTrigger;
+      if (selectedTrigger) {
+        const card = document.getElementById(selectedTrigger.getAttribute('aria-controls'));
+        propertyPopover.setAttribute('aria-label', card.querySelector('h4').textContent);
+        if (!propertyPopover.matches(':popover-open')) propertyPopover.showPopover();
+        positionProperty();
+      } else if (propertyPopover.matches(':popover-open')) {
+        propertyPopover.hidePopover();
+      }
+    }
+
+    propertyTriggers.forEach((trigger) => {
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.addEventListener('click', () => {
+        showProperty(trigger.getAttribute('aria-expanded') === 'true' ? null : trigger);
+      });
+    });
+    propertyClose.addEventListener('click', () => {
+      const trigger = activeProperty;
+      showProperty(null);
+      trigger?.focus({ preventScroll: true });
+    });
+    propertyPopover.addEventListener('toggle', (event) => {
+      if (event.newState === 'closed' && !propertyPopover.matches(':popover-open')) showProperty(null);
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (activeProperty && !propertyPopover.contains(event.target) &&
+          !event.target.closest('.property-trigger')) showProperty(null);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && activeProperty) {
+        event.preventDefault();
+        const trigger = activeProperty;
+        showProperty(null);
+        trigger.focus({ preventScroll: true });
+      }
+    });
+    window.addEventListener('resize', positionProperty);
+    document.addEventListener('scroll', positionProperty, true);
+    allPropertiesToggle.addEventListener('click', () => {
+      const expanded = allProperties.hidden;
+      allProperties.hidden = !expanded;
+      allPropertiesToggle.setAttribute('aria-expanded', String(expanded));
+      const label = expanded ? 'Hide all schematics' : 'Show all schematics';
+      allPropertiesToggle.setAttribute('aria-label', label);
+      allPropertiesToggle.title = label;
+      if (expanded) showProperty(null);
+    });
+
+    const PAGE_SIZE = 20;
+    const datasetFilter = document.getElementById('dataset-filter');
+    const typeFilter = document.getElementById('type-filter');
+    const list = document.getElementById('examples');
+    const template = document.getElementById('example-template');
+    const summary = document.getElementById('results-summary');
+    const emptyState = document.getElementById('empty-state');
+    const pageButtons = document.querySelectorAll('[data-page-step]');
+    let currentPage = 1;
+
+    function enablePlayback(video, status) {
+      function updatePlaybackLabel() {
+        const action = video.paused ? 'Play' : 'Pause';
+        video.setAttribute('aria-label', `${action} reconstruction`);
+      }
+
+      function showError() {
+        status.textContent = 'Video could not be loaded.';
+        video.setAttribute('aria-disabled', 'true');
+      }
+
+      async function togglePlayback() {
+        if (video.error) return;
+        if (video.paused) {
+          try {
+            await video.play();
+            status.textContent = '';
+          } catch {
+            status.textContent = 'Unable to play this video.';
+          }
+        } else {
+          video.pause();
+        }
+        updatePlaybackLabel();
+      }
+
+      video.addEventListener('play', updatePlaybackLabel);
+      video.addEventListener('pause', updatePlaybackLabel);
+      video.addEventListener('error', showError);
+      video.addEventListener('click', togglePlayback);
+      video.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          if (!event.repeat) togglePlayback();
+        }
+      });
+      if (video.error) showError();
+      video.muted = true;
+      updatePlaybackLabel();
+      video.play().catch(updatePlaybackLabel);
+    }
+
+    function filteredAssets() {
+      return assets.filter((asset) =>
+        (!datasetFilter.value || asset.dataset === datasetFilter.value) &&
+        (!typeFilter.value || asset.type === typeFilter.value ||
+          (typeFilter.value === 'Multiple Parts' && asset.type === 'Hierarchical Parts'))
+      );
+    }
+
+    function renderPage() {
+      const filtered = filteredAssets();
+      const pageCount = Math.ceil(filtered.length / PAGE_SIZE);
+      currentPage = Math.max(1, Math.min(currentPage, pageCount || 1));
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const pageAssets = filtered.slice(start, start + PAGE_SIZE);
+
+      // Release videos from the previous page before loading this page's media.
+      list.querySelectorAll('video').forEach((video) => {
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+      });
+
+      const content = document.createDocumentFragment();
+      pageAssets.forEach((asset, index) => {
+        const card = template.content.firstElementChild.cloneNode(true);
+        const base = asset.path.split('/').map(encodeURIComponent).join('/') + '/';
+        card.dataset.assetId = asset.id;
+        card.querySelector('.object-name').textContent = asset.path.split('/').pop();
+        card.querySelector('.dataset-name').textContent = asset.dataset;
+        card.querySelectorAll('img').forEach((image) => {
+          image.src = `${base}state_${image.dataset.state}_example.png`;
+          image.loading = index < 2 ? 'eager' : 'lazy';
+        });
+        card.querySelector('video').src = base + encodeURIComponent(asset.video);
+        content.append(card);
+      });
+      list.replaceChildren(content);
+      list.querySelectorAll('video').forEach((video) => {
+        enablePlayback(video, video.parentElement.querySelector('.status'));
+      });
+
+      emptyState.hidden = filtered.length !== 0;
+      summary.textContent = filtered.length
+        ? `Showing ${start + 1}–${start + pageAssets.length} of ${filtered.length} examples`
+        : '0 examples';
+      document.querySelectorAll('.page-info').forEach((label) => {
+        label.textContent = `Page ${pageCount ? currentPage : 0} of ${pageCount}`;
+      });
+      pageButtons.forEach((button) => {
+        button.disabled = Number(button.dataset.pageStep) < 0
+          ? currentPage === 1
+          : currentPage >= pageCount;
+      });
+    }
+
+    [datasetFilter, typeFilter].forEach((filter) => {
+      filter.addEventListener('change', () => {
+        currentPage = 1;
+        renderPage();
+      });
+    });
+    pageButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        currentPage += Number(button.dataset.pageStep);
+        renderPage();
+        document.getElementById('results-top').scrollIntoView({ block: 'start' });
+      });
+    });
+
+    renderPage();
+  </script>
+  <script id="cloudflare-web-analytics">
+    (() => {
+      const token = '{{ site.cloudflare_web_analytics_token }}'.trim();
+      // Wait for a configured Jekyll build and only measure the published site.
+      if (!/^[a-f0-9]{32}$/i.test(token) || location.hostname !== 'ankanbhunia.github.io') return;
+      const beacon = document.createElement('script');
+      beacon.type = 'module';
+      beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      beacon.setAttribute('data-cf-beacon', JSON.stringify({ token }));
+      document.body.appendChild(beacon);
+    })();
+  </script>
+</body>
+</html>

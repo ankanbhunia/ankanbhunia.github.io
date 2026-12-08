@@ -1327,4 +1327,16 @@ $(function () {
         document.getElementById("dmimage").src = "im1.png";
     }
 </script>
+<!-- Cloudflare Web Analytics -->
+<script id="cloudflare-web-analytics">
+    (() => {
+        if (location.hostname !== 'ankanbhunia.github.io') return;
+        const beacon = document.createElement('script');
+        beacon.type = 'module';
+        beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        beacon.setAttribute('data-cf-beacon', JSON.stringify({ token: '572351cff9264aaeb7cfc5cf99bd3e27' }));
+        document.body.appendChild(beacon);
+    })();
+</script>
+<!-- End Cloudflare Web Analytics -->
 </body>

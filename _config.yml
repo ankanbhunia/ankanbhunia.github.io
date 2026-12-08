@@ -2,3 +2,6 @@ url: "http://ankanbhunia.github.io" # the base hostname & protocol for your site
 plugins:
   - jekyll-sitemap
   - jekyll-seo-tag
+
+# Public site token from Cloudflare Web Analytics > Manage site (not an API token).
+cloudflare_web_analytics_token: "572351cff9264aaeb7cfc5cf99bd3e27"
