@@ -62,10 +62,14 @@ permalink: /zeroart/
     .tldr-outputs p { margin: 8px 0 0; color: #596170; font-size: 12px; line-height: 1.5; }
     .tldr-properties { margin: 0 auto 64px; }
     .tldr-properties .properties-summary { margin: 0; color: #465164; font-size: 15px; line-height: 1.7; text-align: left; }
-    .properties-summary strong { color: #275bb1; font-weight: 600; }
-    .properties-summary .property-check { display: inline-block; width: 14px; height: 14px; margin: 0 4px 0 0; vertical-align: -2px; }
-    .properties-summary .property-trigger { display: inline; min-height: 0; padding: 2px 0; border: 0; border-radius: 3px; background: transparent; color: inherit; font: inherit; line-height: inherit; text-align: inherit; text-decoration: underline dotted; text-decoration-color: #275bb166; text-underline-offset: 5px; cursor: pointer; }
-    .properties-summary .property-trigger:hover, .properties-summary .property-trigger[aria-expanded="true"] { background: #edf3fc; text-decoration-style: solid; text-decoration-color: currentColor; }
+    .properties-summary .properties-lead { margin: 0; color: #465164; font-size: 16px; line-height: 1.6; }
+    .properties-summary .properties-lead strong { color: inherit; font-size: inherit; font-weight: 700; }
+    .properties-summary .property-list { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin: 14px 0 0; padding-top: 12px; border-top: 1px solid #edf0f5; }
+    .properties-summary .property-list li { text-align: left; }
+    .properties-summary strong { color: #275bb1; font-size: 17px; font-weight: 600; }
+    .properties-summary .property-check { display: inline-block; flex: none; width: 20px; height: 20px; margin: 0; color: #15803d; stroke-width: 2.75; }
+    .properties-summary .property-trigger { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-height: 36px; padding: 6px 12px; border: 1px solid #cbdaf0; border-radius: 999px; background: #f6f9ff; color: inherit; font: inherit; line-height: inherit; text-align: inherit; text-decoration: none; cursor: pointer; }
+    .properties-summary .property-trigger:hover, .properties-summary .property-trigger[aria-expanded="true"] { background: #e8f0fd; border-color: #8faedb; }
     .property-popover { position: fixed; inset: auto; width: min(360px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: 0; padding: 36px 20px 20px; overflow: auto; border: 1px solid #dce5f1; border-radius: 14px; background: #fff; color: #20242c; box-shadow: 0 12px 40px #202b3e26, 0 2px 8px #202b3e0d; }
     .property-popover::backdrop { background: transparent; }
     .property-popover .property-close { position: absolute; top: 2px; right: 2px; width: 44px; height: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: #596170; font-size: 25px; line-height: 1; cursor: pointer; }
@@ -74,9 +78,9 @@ permalink: /zeroart/
     .tldr-properties svg { display: block; width: 100%; max-width: 260px; height: auto; margin: 0 auto 14px; }
     .tldr-properties h4 { margin: 0; font-size: 15px; line-height: 1.4; }
     .tldr-properties p { margin: 8px 0 0; color: #596170; font-size: 13px; line-height: 1.5; }
-    .properties-heading { display: flex; align-items: center; gap: 20px; padding: 18px 20px; border: 1px solid #c8d6eb; border-radius: 12px; background: #edf3fc; }
+    .properties-heading { display: flex; align-items: flex-start; gap: 20px; padding: 20px 22px; border: 1px solid #e0e6ef; border-radius: 10px; background: #fff; box-shadow: 0 2px 6px #202b3e04; }
     .properties-heading .properties-summary { flex: 1; min-width: 0; }
-    .all-properties-toggle { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; min-height: 32px; padding: 0; border: 1px solid #d5ddea; border-radius: 50%; background: #f7f9fc; color: #275bb1; cursor: pointer; }
+    .all-properties-toggle { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; min-height: 32px; padding: 0; border: 1px solid #e0e6ef; border-radius: 8px; background: #f7f9fc; color: #275bb1; cursor: pointer; }
     .all-properties-toggle::after { content: ''; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
     .all-properties-toggle:hover { background: #edf3fc; border-color: #9bb4d8; }
     .all-properties-toggle:focus-visible { outline: 3px solid #548cdd; outline-offset: 3px; }
@@ -272,7 +276,15 @@ permalink: /zeroart/
 
     <section class="tldr-properties" aria-label="Key properties">
         <div class="properties-heading">
-        <p class="properties-summary">Our method requires <strong><button class="property-trigger" type="button" aria-expanded="false" aria-controls="property-calibration"><svg class="property-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="3"/><path d="m4 8 3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg>no camera calibration</button></strong>, is <strong><button class="property-trigger" type="button" aria-expanded="false" aria-controls="property-pose"><svg class="property-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="3"/><path d="m4 8 3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg>invariant to global object pose changes</button></strong>, and supports <strong><button class="property-trigger" type="button" aria-expanded="false" aria-controls="property-part-count"><svg class="property-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="3"/><path d="m4 8 3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg>multiple parts with unknown part counts</button></strong> and <strong><button class="property-trigger" type="button" aria-expanded="false" aria-controls="property-hierarchy"><svg class="property-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="3"/><path d="m4 8 3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg>hierarchical articulation</button></strong>.</p>
+        <div class="properties-summary">
+          <p class="properties-lead">Our method achieves <strong>strong real-world generalization</strong> with fewer assumptions than prior work.</p>
+          <ul class="property-list">
+            <li><strong><button class="property-trigger" type="button" aria-expanded="false" aria-controls="property-calibration"><svg class="property-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="3"/><path d="m4 8 3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg>no camera calibration</button></strong></li>
+            <li><strong><button class="property-trigger" type="button" aria-expanded="false" aria-controls="property-pose"><svg class="property-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="3"/><path d="m4 8 3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg>invariant to global object pose changes</button></strong></li>
+            <li><strong><button class="property-trigger" type="button" aria-expanded="false" aria-controls="property-part-count"><svg class="property-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="3"/><path d="m4 8 3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg>multiple parts with unknown part counts</button></strong></li>
+            <li><strong><button class="property-trigger" type="button" aria-expanded="false" aria-controls="property-hierarchy"><svg class="property-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="3"/><path d="m4 8 3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg>hierarchical articulation</button></strong></li>
+          </ul>
+        </div>
         <button class="all-properties-toggle" type="button" aria-expanded="false" aria-controls="all-properties" aria-label="Show all schematics" title="Show all schematics"></button>
         </div>
         <div class="all-properties" id="all-properties" hidden>
