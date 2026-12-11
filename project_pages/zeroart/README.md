@@ -3,8 +3,8 @@
 GitHub Pages builds `index.html` with Jekyll and publishes it at
 https://ankanbhunia.github.io/zeroart/ using the page's `permalink`.
 
-Keep the source page and `assets` in this folder. The page's base URL points to
-`/project_pages/` so its images and videos still load from their original location.
+Keep the source page and `assets` in this folder. The published page loads images
+and videos from `/project_pages/zeroart/assets/`.
 
 For local preview with Jekyll installed, run `jekyll serve` from the repository
 root and open http://localhost:4000/zeroart/ with JavaScript enabled.
