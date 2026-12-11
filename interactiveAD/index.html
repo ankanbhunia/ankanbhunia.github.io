@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="InteractiveAD actively manipulates articulated objects to detect hidden functional anomalies by comparing observed motion with anticipated normal motion.">
+  <meta property="og:image" content="../project_pages/interactiveAD/assets/Bhunia24.jpg">
+  <link rel="canonical" href="https://ankanbhunia.github.io/interactiveAD/">
+  <title>Interactive Anomaly Detection for Articulated Objects via Motion Anticipation</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #19243a;
+      --muted: #495974;
+      --accent: #174db5;
+      --border: #dce4ef;
+      --surface: #f4f7fc;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: #fff; font: 1rem/1.65 system-ui, sans-serif; }
+    main { width: min(100% - 2rem, 62rem); margin: 0 auto; padding: 3.5rem 0; }
+    header { text-align: center; margin-bottom: 2rem; }
+    h1, h2, h3 { line-height: 1.2; }
+    h1 { max-width: 24ch; margin: .5rem auto 1.25rem; font-size: clamp(2rem, 5.5vw, 3.5rem); letter-spacing: -.035em; }
+    h2 { font-size: clamp(1.45rem, 3vw, 2rem); margin: 0 0 1rem; }
+    h3 { margin: 1.5rem 0 .75rem; }
+    p { margin: .75rem 0; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .venue { color: var(--accent); font-weight: 700; }
+    .affiliation, figcaption { color: var(--muted); }
+    nav, .object-picker, .gallery-controls { display: flex; flex-wrap: wrap; gap: .5rem; }
+    nav { justify-content: center; margin-top: 1.25rem; }
+    nav a, button {
+      border: 1px solid var(--border);
+      border-radius: .5rem;
+      background: #fff;
+      color: var(--accent);
+      padding: .45rem .85rem;
+      font: inherit;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    nav a:hover, button:hover { border-color: var(--accent); }
+    button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+    section { margin: 2.75rem 0; }
+    .panel { padding: clamp(1rem, 3vw, 2rem); background: var(--surface); border: 1px solid var(--border); border-radius: .85rem; }
+    figure { margin: 0; min-width: 0; }
+    img, video { display: block; width: 100%; height: auto; border-radius: .5rem; }
+    .teaser, .diagram { border: 1px solid var(--border); }
+    .diagram { max-width: 48rem; margin: 1.25rem auto; }
+    .summary { font-size: 1.12rem; max-width: 68ch; margin: 1rem auto; text-align: center; }
+    .simulations, .comparison { display: grid; gap: .75rem; }
+    .simulations { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
+    .comparison { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); margin-top: 1rem; }
+    .simulations img, .comparison figure, .gallery img { background: #fff; border: 1px solid var(--border); border-radius: .5rem; }
+    .comparison figcaption { text-align: center; padding: .5rem; }
+    .result { font-weight: 700; color: #8a3036; }
+    .result.normal { color: #23613f; }
+    .gallery-controls { margin: .75rem 0; }
+    .gallery { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(10rem, 24%, 15rem); gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: .25rem .25rem .75rem; }
+    .gallery img { scroll-snap-align: start; }
+    pre { overflow: auto; background: #fff; padding: 1rem; border-radius: .5rem; }
+    @media (max-width: 34rem) { main { padding-top: 2rem; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="venue">NeurIPS 2025</p>
+      <h1>Interactive Anomaly Detection for Articulated Objects via Motion Anticipation</h1>
+      <p><a href="https://ankanbhunia.github.io/">Ankan Bhunia</a>,
+         <a href="https://enigma-li.github.io/">Changjian Li</a> and
+         <a href="https://homepages.inf.ed.ac.uk/hbilen/">Hakan Bilen</a></p>
+      <p class="affiliation">University of Edinburgh</p>
+      <nav aria-label="Publication resources">
+        <a href="https://openreview.net/pdf?id=t22zHB6yQ0">Paper</a>
+        <a href="https://openreview.net/forum?id=t22zHB6yQ0">OpenReview</a>
+        <a href="#results">Results</a>
+        <a href="#citation">BibTeX</a>
+      </nav>
+    </header>
+
+    <video class="teaser" controls autoplay loop muted playsinline aria-label="InteractiveAD demonstration">
+      <source src="../project_pages/interactiveAD/assets/teaser.mp4" type="video/mp4">
+      <a href="../project_pages/interactiveAD/assets/teaser.mp4">Download the demonstration video</a>
+    </video>
+    <p class="summary"><strong>InteractiveAD</strong> actively manipulates objects to detect hidden functional anomalies by comparing observed motion with anticipated normal motion.</p>
+
+    <section class="panel">
+      <h2>Abstract</h2>
+      <p>This paper presents a novel problem, interactive anomaly detection (AD) for articulated objects, and introduces a tailored solution that detects functional anomalies by integrating vision, interaction, and anticipation. Unlike traditional AD methods that rely on passive visual observations, our approach actively manipulates objects to reveal anomalies that would otherwise remain hidden. Our method learns to generate a sequence of actions to interact exclusively with normal objects and to anticipate the resulting normal motion. During inference, the model applies predicted actions to the object and compares the observed motion with the anticipated motion to detect anomalies. Additionally, we introduce a new benchmark, PartNet-IAD, for interactive AD, which includes articulated objects with realistic functional anomalies. Experiments show strong generalization to detect anomalies in both seen and unseen object categories.</p>
+    </section>
+
+    <section>
+      <h2>Method</h2>
+      <h3>Motion Prior Network</h3>
+      <p>Our motion prior <var>Ψ</var> is trained to predict the expected normal rigid motion from a partial point cloud observation <var>S</var> and an action <var>a</var> (parameterized by its position <var>p</var> and direction <var>u</var>). The network is trained using a large set of action-motion interaction pairs, generated in simulation from normal objects. We implement <var>Ψ</var> as a deep neural network comprising a backbone feature encoder and two decoders for motion estimation and segmentation respectively.</p>
+      <img class="diagram" src="../project_pages/interactiveAD/assets/method.png" alt="InteractiveAD motion prior network and anomaly detection workflow" loading="lazy">
+      <p>At inference time, the model generates an anticipated motion trajectory by sequentially applying the learned motion prior <var>Ψ</var>. The same action sequence is executed on the actual object by an agent (e.g., a robotic arm), and the observed trajectory is recorded. Comparing the anticipated and observed motions enables AD based on motion discrepancies.</p>
+      <h3>Training Data Generation</h3>
+      <p>To train the motion prior, we require a large-scale dataset of action–motion interaction pairs capturing the normal motion behavior of common object types. We generate this dataset in simulation using PyBullet, where a 3D position on an object part’s surface and an action direction are randomly sampled from a uniform spherical distribution. The simulated robot arm then executes the sampled action, and we record the resulting motion as a rigid transformation matrix, along with a segmentation mask indicating the moved part. We use 3D objects from PartNet-Mobility for the simulation; however, our framework can extend beyond these, as our motion parametrization is general.</p>
+      <div class="simulations">
+          <img src="../project_pages/interactiveAD/assets/simulations/sim_1.gif" alt="Simulated robot interaction 1" loading="lazy">
+          <img src="../project_pages/interactiveAD/assets/simulations/sim_2.gif" alt="Simulated robot interaction 2" loading="lazy">
+          <img src="../project_pages/interactiveAD/assets/simulations/sim_3.gif" alt="Simulated robot interaction 3" loading="lazy">
+          <img src="../project_pages/interactiveAD/assets/simulations/sim_4.gif" alt="Simulated robot interaction 4" loading="lazy">
+          <img src="../project_pages/interactiveAD/assets/simulations/sim_5.gif" alt="Simulated robot interaction 5" loading="lazy">
+          <img src="../project_pages/interactiveAD/assets/simulations/sim_6.gif" alt="Simulated robot interaction 6" loading="lazy">
+          <img src="../project_pages/interactiveAD/assets/simulations/sim_7.gif" alt="Simulated robot interaction 7" loading="lazy">
+          <img src="../project_pages/interactiveAD/assets/simulations/sim_8.gif" alt="Simulated robot interaction 8" loading="lazy">
+          <img src="../project_pages/interactiveAD/assets/simulations/sim_9.gif" alt="Simulated robot interaction 9" loading="lazy">
+          <img src="../project_pages/interactiveAD/assets/simulations/sim_10.gif" alt="Simulated robot interaction 10" loading="lazy">
+          <img src="../project_pages/interactiveAD/assets/simulations/sim_11.gif" alt="Simulated robot interaction 11" loading="lazy">
+          <img src="../project_pages/interactiveAD/assets/simulations/sim_12.gif" alt="Simulated robot interaction 12" loading="lazy">
+      </div>
+      <p>Some examples of the simulation are shown above (in a delayed timescale). In practice, the simulation is parallelized across multiple CPU cores to efficiently generate large-scale simulation data.</p>
+    </section>
+
+    <section id="results" class="panel">
+      <h2>Results</h2>
+      <h3>PartNet-IAD</h3>
+      <div class="object-picker" role="group" aria-label="Select an object">
+          <button type="button" aria-pressed="true" aria-controls="object-1">Object 1</button>
+          <button type="button" aria-pressed="false" aria-controls="object-2">Object 2</button>
+          <button type="button" aria-pressed="false" aria-controls="object-3">Object 3</button>
+          <button type="button" aria-pressed="false" aria-controls="object-4">Object 4</button>
+          <button type="button" aria-pressed="false" aria-controls="object-5">Object 5</button>
+          <button type="button" aria-pressed="false" aria-controls="object-6">Object 6</button>
+      </div>
+        <div id="object-1">
+          <div class="comparison">
+            <figure>
+              <img src="../project_pages/interactiveAD/assets/results_score_6.gif" alt="Object 1 score map" loading="lazy">
+              <figcaption>Score Map</figcaption>
+            </figure>
+            <figure>
+              <img src="../project_pages/interactiveAD/assets/results_pred_6.gif" alt="Object 1 anticipated motion" loading="lazy">
+              <figcaption>Anticipated Motion</figcaption>
+            </figure>
+            <figure>
+              <img src="../project_pages/interactiveAD/assets/results_actual_6.gif" alt="Object 1 observed motion" loading="lazy">
+              <figcaption>Observed Motion</figcaption>
+            </figure>
+          </div>
+          <p class="result">Anomaly detected</p>
+        </div>
+        <div id="object-2" hidden>
+          <div class="comparison">
+            <figure>
+              <img src="../project_pages/interactiveAD/assets/results_score_1.gif" alt="Object 2 score map" loading="lazy">
+              <figcaption>Score Map</figcaption>
+            </figure>
+            <figure>
+              <img src="../project_pages/interactiveAD/assets/results_pred_1.gif" alt="Object 2 anticipated motion" loading="lazy">
+              <figcaption>Anticipated Motion</figcaption>
+            </figure>
+            <figure>
+              <img src="../project_pages/interactiveAD/assets/results_actual_1.gif" alt="Object 2 observed motion" loading="lazy">
+              <figcaption>Observed Motion</figcaption>
+            </figure>
+          </div>
+          <p class="result">Anomaly detected</p>
+        </div>
+        <div id="object-3" hidden>
+          <div class="comparison">
+            <figure>
+              <img src="../project_pages/interactiveAD/assets/results_score_3.gif" alt="Object 3 score map" loading="lazy">
+              <figcaption>Score Map</figcaption>
+            </figure>
+            <figure>
+              <img src="../project_pages/interactiveAD/assets/results_pred_3.gif" alt="Object 3 anticipated motion" loading="lazy">
+              <figcaption>Anticipated Motion</figcaption>
+            </figure>
+            <figure>
+              <img src="../project_pages/interactiveAD/assets/results_actual_3.gif" alt="Object 3 observed motion" loading="lazy">
+              <figcaption>Observed Motion</figcaption>
+            </figure>
+          </div>
+          <p class="result">Anomaly detected</p>
+        </div>
+        <div id="object-4" hidden>
+          <div class="comparison">
+            <figure>
+              <img src="../project_pages/interactiveAD/assets/results_score_2.gif" alt="Object 4 score map" loading="lazy">
+              <figcaption>Score Map</figcaption>
+            </figure>
+            <figure>
+              <img src="../project_pages/interactiveAD/assets/results_pred_2.gif" alt="Object 4 anticipated motion" loading="lazy">
+              <figcaption>Anticipated Motion</figcaption>
+            </figure>
+            <figure>
+              <img src="../project_pages/interactiveAD/assets/results_actual_2.gif" alt="Object 4 observed motion" loading="lazy">
+              <figcaption>Observed Motion</figcaption>
+            </figure>
+          </div>
+          <p class="result">Anomaly detected</p>
+        </div>
+        <div id="object-5" hidden>
+          <div class="comparison">
+            <figure>
+              <img src="../project_pages/interactiveAD/assets/results_score_5.gif" alt="Object 5 score map" loading="lazy">
+              <figcaption>Score Map</figcaption>
+            </figure>
+            <figure>
+              <img src="../project_pages/interactiveAD/assets/results_pred_5.gif" alt="Object 5 anticipated motion" loading="lazy">
+              <figcaption>Anticipated Motion</figcaption>
+            </figure>
+            <figure>
+              <img src="../project_pages/interactiveAD/assets/results_actual_5.gif" alt="Object 5 observed motion" loading="lazy">
+              <figcaption>Observed Motion</figcaption>
+            </figure>
+          </div>
+          <p class="result normal">Normal</p>
+        </div>
+        <div id="object-6" hidden>
+          <div class="comparison">
+            <figure>
+              <img src="../project_pages/interactiveAD/assets/results_score_4.gif" alt="Object 6 score map" loading="lazy">
+              <figcaption>Score Map</figcaption>
+            </figure>
+            <figure>
+              <img src="../project_pages/interactiveAD/assets/results_pred_4.gif" alt="Object 6 anticipated motion" loading="lazy">
+              <figcaption>Anticipated Motion</figcaption>
+            </figure>
+            <figure>
+              <img src="../project_pages/interactiveAD/assets/results_actual_4.gif" alt="Object 6 observed motion" loading="lazy">
+              <figcaption>Observed Motion</figcaption>
+            </figure>
+          </div>
+          <p class="result">Anomaly detected</p>
+        </div>
+
+      <h3 id="akb-title">Motion Estimation on the Real-World AKB-48 Dataset</h3>
+      <p>Our method also generalizes to real-world scanned objects from the AKB-48 dataset and can be applied to estimate motion corresponding to any arbitrary action parameter.</p>
+      <div class="gallery-controls">
+        <button type="button" data-scroll="-1" aria-controls="akb-gallery">Previous</button>
+        <button type="button" data-scroll="1" aria-controls="akb-gallery">Next</button>
+      </div>
+      <div class="gallery" id="akb-gallery" role="region" aria-labelledby="akb-title" tabindex="0">
+          <img src="../project_pages/interactiveAD/assets/results_akb_1.gif" alt="AKB-48 motion estimation example 1" loading="lazy">
+          <img src="../project_pages/interactiveAD/assets/results_akb_2.gif" alt="AKB-48 motion estimation example 2" loading="lazy">
+          <img src="../project_pages/interactiveAD/assets/results_akb_3.gif" alt="AKB-48 motion estimation example 3" loading="lazy">
+          <img src="../project_pages/interactiveAD/assets/results_akb_4.gif" alt="AKB-48 motion estimation example 4" loading="lazy">
+          <img src="../project_pages/interactiveAD/assets/results_akb_5.gif" alt="AKB-48 motion estimation example 5" loading="lazy">
+          <img src="../project_pages/interactiveAD/assets/results_akb_6.gif" alt="AKB-48 motion estimation example 6" loading="lazy">
+          <img src="../project_pages/interactiveAD/assets/results_akb_7.gif" alt="AKB-48 motion estimation example 7" loading="lazy">
+          <img src="../project_pages/interactiveAD/assets/results_akb_8.gif" alt="AKB-48 motion estimation example 8" loading="lazy">
+      </div>
+    </section>
+
+    <section>
+      <h2>Applications and Future Work</h2>
+      <p>This work enables robotic agents to actively detect functional anomalies in articulated objects, with potential benefits in quality control, assistive robotics, and autonomous inspection. Those may include furniture (e.g. for cabinets) and consumer electronics (e.g. for laptops) industry for quality control and durability testing. It may also be used in product development and prototyping to identify design flaws and improve functionality, and, as well as, in service industry for inspecting and repairing articulated objects, and warranty assessments.</p>
+    </section>
+
+    <section class="panel" id="citation">
+      <h2>Cite Our Work</h2>
+      <pre><code>@inproceedings{bhunia2025interactive,
+  title={Interactive Anomaly Detection for Articulated Objects via Motion Anticipation},
+  author={Bhunia, Ankan and Li, Changjian and Bilen, Hakan},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+  year={2025}
+}</code></pre>
+    </section>
+  </main>
+
+  <script>
+    const objectButtons = document.querySelectorAll('.object-picker button');
+    for (const button of objectButtons) {
+      button.addEventListener('click', () => {
+        for (const option of objectButtons) {
+          const selected = option === button;
+          option.setAttribute('aria-pressed', String(selected));
+          document.getElementById(option.getAttribute('aria-controls')).hidden = !selected;
+        }
+      });
+    }
+
+    const gallery = document.getElementById('akb-gallery');
+    for (const button of document.querySelectorAll('[data-scroll]')) {
+      button.addEventListener('click', () => {
+        const step = gallery.children[1].offsetLeft - gallery.children[0].offsetLeft;
+        const itemsPerPage = Math.max(1, Math.floor(gallery.clientWidth / step));
+        const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        gallery.scrollBy({ left: Number(button.dataset.scroll) * itemsPerPage * step,
+                           behavior: reduceMotion ? 'instant' : 'smooth' });
+      });
+    }
+  </script>
+</body>
+</html>

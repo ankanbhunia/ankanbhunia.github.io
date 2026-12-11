@@ -1,3 +1,0 @@
-{%- assign asset_path = '/project_pages/interactiveAD/assets/' | relative_url -%}
-{%- assign asset_attribute = '="' | append: asset_path -%}
-{{- content | replace: '="assets/', asset_attribute -}}
