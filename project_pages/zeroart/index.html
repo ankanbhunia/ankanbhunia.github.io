@@ -61,36 +61,17 @@ permalink: /zeroart/
     .tldr-outputs h4 { margin: 0; font-size: 14px; line-height: 1.4; }
     .tldr-outputs p { margin: 8px 0 0; color: #596170; font-size: 12px; line-height: 1.5; }
     .tldr-properties { margin: 0 auto 64px; }
-    .tldr-properties .properties-summary { margin: 0; color: #465164; font-size: 15px; line-height: 1.7; text-align: left; }
-    .properties-summary .properties-lead { margin: 0; color: #465164; font-size: 16px; line-height: 1.6; }
-    .properties-summary .properties-lead strong { color: inherit; font-size: inherit; font-weight: 700; }
-    .properties-summary .property-list { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin: 14px 0 0; padding-top: 12px; border-top: 1px solid #edf0f5; }
-    .properties-summary .property-list li { text-align: left; }
-    .properties-summary strong { color: #275bb1; font-size: 17px; font-weight: 600; }
-    .properties-summary .property-check { display: inline-block; flex: none; width: 20px; height: 20px; margin: 0; color: #15803d; stroke-width: 2.75; }
-    .properties-summary .property-trigger { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-height: 36px; padding: 6px 12px; border: 1px solid #cbdaf0; border-radius: 999px; background: #f6f9ff; color: inherit; font: inherit; line-height: inherit; text-align: inherit; text-decoration: none; cursor: pointer; }
-    .properties-summary .property-trigger:hover, .properties-summary .property-trigger[aria-expanded="true"] { background: #e8f0fd; border-color: #8faedb; }
-    .property-popover { position: fixed; inset: auto; width: min(360px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: 0; padding: 36px 20px 20px; overflow: auto; border: 1px solid #dce5f1; border-radius: 14px; background: #fff; color: #20242c; box-shadow: 0 12px 40px #202b3e26, 0 2px 8px #202b3e0d; }
-    .property-popover::backdrop { background: transparent; }
-    .property-popover .property-close { position: absolute; top: 2px; right: 2px; width: 44px; height: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: #596170; font-size: 25px; line-height: 1; cursor: pointer; }
     .tldr-properties ul { margin: 0; padding: 0; list-style: none; }
     .tldr-properties li { min-width: 0; text-align: center; }
     .tldr-properties svg { display: block; width: 100%; max-width: 260px; height: auto; margin: 0 auto 14px; }
     .tldr-properties h4 { margin: 0; font-size: 15px; line-height: 1.4; }
-    .tldr-properties p { margin: 8px 0 0; color: #596170; font-size: 13px; line-height: 1.5; }
-    .properties-heading { display: flex; align-items: flex-start; gap: 20px; padding: 20px 22px; border: 1px solid #e0e6ef; border-radius: 10px; background: #fff; box-shadow: 0 2px 6px #202b3e04; }
-    .properties-heading .properties-summary { flex: 1; min-width: 0; }
-    .all-properties-toggle { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; min-height: 32px; padding: 0; border: 1px solid #e0e6ef; border-radius: 8px; background: #f7f9fc; color: #275bb1; cursor: pointer; }
-    .all-properties-toggle::after { content: ''; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
-    .all-properties-toggle:hover { background: #edf3fc; border-color: #9bb4d8; }
-    .all-properties-toggle:focus-visible { outline: 3px solid #548cdd; outline-offset: 3px; }
-    .all-properties-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+    .all-property-diagrams p { margin: 8px 0 0; color: #596170; font-size: 13px; line-height: 1.5; }
     .tldr-properties .all-property-diagrams { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
     .all-property-diagrams li { padding: 16px 14px 20px; border: 1px solid #dce5f1; border-radius: 12px; background: #fff; }
     .method { margin-top: 24px; }
     .results { padding-top: 32px; border-top: 1px solid #e3e6eb; scroll-margin-top: 24px; }
-    .results-header { margin-bottom: 28px; padding-left: 18px; border-left: 3px solid #275bb1; }
-    .results h2 { margin: 0 0 8px; font-size: clamp(25px, 3vw, 32px); font-weight: 650; line-height: 1.25; letter-spacing: -.025em; }
+    .section-header { margin-bottom: 28px; padding-left: 18px; border-left: 3px solid #275bb1; }
+    .section-header h2 { margin: 0 0 8px; font-size: clamp(25px, 3vw, 32px); font-weight: 650; line-height: 1.25; letter-spacing: -.025em; }
     .intro { margin: 0; color: #596170; font-size: 16px; line-height: 1.7; }
     .intro strong { color: #283b59; font-weight: 600; }
     .filters { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; }
@@ -144,7 +125,6 @@ permalink: /zeroart/
       .tldr-properties .all-property-diagrams { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 600px) {
-      .properties-heading { gap: 10px; padding: 14px; }
       main { padding: 0 16px 40px; }
       .project-header { padding: 44px 0 32px; }
       .authors { gap: 8px 20px; font-size: 17px; }
@@ -274,26 +254,13 @@ permalink: /zeroart/
 
     </section>
 
-    <section class="tldr-properties" aria-label="Key properties">
-        <div class="properties-heading">
-        <div class="properties-summary">
-          <p class="properties-lead">Our method achieves <strong>strong real-world generalization</strong> with fewer assumptions than prior work.</p>
-          <ul class="property-list">
-            <li><strong><button class="property-trigger" type="button" aria-expanded="false" aria-controls="property-calibration"><svg class="property-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="3"/><path d="m4 8 3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg>no camera calibration</button></strong></li>
-            <li><strong><button class="property-trigger" type="button" aria-expanded="false" aria-controls="property-pose"><svg class="property-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="3"/><path d="m4 8 3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg>invariant to global object pose changes</button></strong></li>
-            <li><strong><button class="property-trigger" type="button" aria-expanded="false" aria-controls="property-part-count"><svg class="property-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="3"/><path d="m4 8 3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg>multiple parts with unknown part counts</button></strong></li>
-            <li><strong><button class="property-trigger" type="button" aria-expanded="false" aria-controls="property-hierarchy"><svg class="property-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="3"/><path d="m4 8 3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg>hierarchical articulation</button></strong></li>
-          </ul>
-        </div>
-        <button class="all-properties-toggle" type="button" aria-expanded="false" aria-controls="all-properties" aria-label="Show all schematics" title="Show all schematics"></button>
-        </div>
-        <div class="all-properties" id="all-properties" hidden>
-          <ul class="all-property-diagrams" aria-label="All property schematics"></ul>
-        </div>
-        <div class="property-popover" popover="manual" role="dialog" aria-label="Property schematic">
-        <button class="property-close" type="button" aria-label="Close schematic">×</button>
-        <ul class="property-diagrams" hidden>
-          <li id="property-calibration" hidden>
+    <section class="tldr-properties" aria-labelledby="properties-heading">
+        <header class="section-header">
+          <h2 id="properties-heading">Key properties</h2>
+          <p class="intro">In contrast to prior work, our method generalizes to <strong>unseen object categories</strong> in a zero-shot setting and demonstrates <strong>strong zero-shot performance</strong> on real-world data. Unlike per-object optimization methods that typically require dense, posed views and ~15-45 minutes per object, our <strong>feedforward approach</strong> enables fast inference from sparse, unposed views. It achieves these results under <strong>less restrictive input assumptions</strong>, a combination that no prior method offers, as illustrated below.</p>
+        </header>
+        <ul class="all-property-diagrams" aria-label="All property schematics">
+          <li id="property-calibration">
             <svg viewBox="0 0 240 140" role="img" aria-label="Two cameras observe an object from unknown viewpoints, without calibration" stroke-linejoin="round">
               <path d="m54 53 49 9m-49-9 49 30m82-48-49 27m49-27-49 48" fill="none" stroke="#9bacc4" stroke-width="1.5" stroke-dasharray="4 5"/>
               <g fill="#edf3ff" stroke="#275bb1" stroke-width="2">
@@ -309,9 +276,9 @@ permalink: /zeroart/
               </g>
             </svg>
             <h4>No camera calibration required</h4>
-            <p>Works with uncalibrated RGB images.</p>
+            <p>No camera alignment needed across states.</p>
           </li>
-          <li id="property-pose" hidden>
+          <li id="property-pose">
             <svg viewBox="0 0 240 140" role="img" aria-label="The same articulated object changes its global position and orientation between states" stroke-linejoin="round">
               <path d="M17 116h91m30 0h86" fill="none" stroke="#dce5f1" stroke-width="1.5" stroke-dasharray="4 4"/>
               <g transform="translate(20 51)" stroke="#275bb1" stroke-width="2">
@@ -330,7 +297,7 @@ permalink: /zeroart/
             <h4>Object pose invariant</h4>
             <p>Global pose can change across states.</p>
           </li>
-          <li id="property-part-count" hidden>
+          <li id="property-part-count">
             <svg viewBox="0 0 240 140" role="img" aria-label="Several drawers move independently, with the number of parts unknown" stroke-linejoin="round">
               <path d="M72 25h90v98H72Z" fill="#f1f5fb" stroke="#9bacc4" stroke-width="2"/>
               <g stroke-width="2">
@@ -346,7 +313,7 @@ permalink: /zeroart/
             <h4>Multiple parts, unknown count</h4>
             <p>Several parts can move; their count is not given.</p>
           </li>
-          <li id="property-hierarchy" hidden>
+          <li id="property-hierarchy">
             <svg viewBox="0 0 240 140" role="img" aria-label="A chain of connected moving parts and its parent–child hierarchy" stroke-linejoin="round">
               <path d="M20 120h100l-9 10H29Z" fill="#e7edf6" stroke="#6983a7" stroke-width="2"/>
               <path d="M49 117V77" stroke="#275bb1" stroke-width="13" stroke-linecap="round"/>
@@ -365,11 +332,10 @@ permalink: /zeroart/
             <p>Moving parts can contain other moving parts.</p>
           </li>
         </ul>
-        </div>
     </section>
 
     <section class="results" id="results" aria-labelledby="results-heading">
-    <header class="results-header">
+    <header class="section-header">
     <h2 id="results-heading">Reconstruction results</h2>
     <p class="intro">We show reconstruction results on <strong>real-world captures</strong> and the <strong>Articraft</strong> and <strong>PartNet Mobility</strong> datasets.</p>
     </header>
@@ -811,92 +777,6 @@ permalink: /zeroart/
   </script>
   <script>
     const assets = JSON.parse(document.getElementById('asset-data').textContent);
-    const propertyTriggers = document.querySelectorAll('.property-trigger');
-    const propertyDiagrams = document.querySelector('.property-diagrams');
-    const propertyPopover = document.querySelector('.property-popover');
-    const propertyClose = document.querySelector('.property-close');
-    const allProperties = document.querySelector('.all-properties');
-    const allPropertiesToggle = document.querySelector('.all-properties-toggle');
-    const allPropertyDiagrams = document.querySelector('.all-property-diagrams');
-    propertyDiagrams.querySelectorAll('li').forEach((card) => {
-      const copy = card.cloneNode(true);
-      copy.removeAttribute('id');
-      copy.hidden = false;
-      allPropertyDiagrams.append(copy);
-    });
-    let activeProperty = null;
-
-    function positionProperty() {
-      if (!activeProperty || !propertyPopover.matches(':popover-open')) return;
-      const anchor = activeProperty.getBoundingClientRect();
-      const width = propertyPopover.offsetWidth;
-      const height = propertyPopover.offsetHeight;
-      const viewportWidth = document.documentElement.clientWidth;
-      const viewportHeight = window.innerHeight;
-      const left = Math.max(12, Math.min(anchor.left + anchor.width / 2 - width / 2, viewportWidth - width - 12));
-      let top = anchor.bottom + 10;
-      if (top + height > viewportHeight - 12) top = anchor.top - height - 10;
-      top = Math.max(12, Math.min(top, viewportHeight - height - 12));
-      propertyPopover.style.left = `${left}px`;
-      propertyPopover.style.top = `${top}px`;
-    }
-
-    function showProperty(selectedTrigger) {
-      activeProperty = selectedTrigger;
-      propertyTriggers.forEach((trigger) => {
-        const expanded = trigger === selectedTrigger;
-        trigger.setAttribute('aria-expanded', String(expanded));
-        document.getElementById(trigger.getAttribute('aria-controls')).hidden = !expanded;
-      });
-      propertyDiagrams.hidden = !selectedTrigger;
-      if (selectedTrigger) {
-        const card = document.getElementById(selectedTrigger.getAttribute('aria-controls'));
-        propertyPopover.setAttribute('aria-label', card.querySelector('h4').textContent);
-        if (!propertyPopover.matches(':popover-open')) propertyPopover.showPopover();
-        positionProperty();
-      } else if (propertyPopover.matches(':popover-open')) {
-        propertyPopover.hidePopover();
-      }
-    }
-
-    propertyTriggers.forEach((trigger) => {
-      trigger.setAttribute('aria-haspopup', 'dialog');
-      trigger.addEventListener('click', () => {
-        showProperty(trigger.getAttribute('aria-expanded') === 'true' ? null : trigger);
-      });
-    });
-    propertyClose.addEventListener('click', () => {
-      const trigger = activeProperty;
-      showProperty(null);
-      trigger?.focus({ preventScroll: true });
-    });
-    propertyPopover.addEventListener('toggle', (event) => {
-      if (event.newState === 'closed' && !propertyPopover.matches(':popover-open')) showProperty(null);
-    });
-    document.addEventListener('pointerdown', (event) => {
-      if (activeProperty && !propertyPopover.contains(event.target) &&
-          !event.target.closest('.property-trigger')) showProperty(null);
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && activeProperty) {
-        event.preventDefault();
-        const trigger = activeProperty;
-        showProperty(null);
-        trigger.focus({ preventScroll: true });
-      }
-    });
-    window.addEventListener('resize', positionProperty);
-    document.addEventListener('scroll', positionProperty, true);
-    allPropertiesToggle.addEventListener('click', () => {
-      const expanded = allProperties.hidden;
-      allProperties.hidden = !expanded;
-      allPropertiesToggle.setAttribute('aria-expanded', String(expanded));
-      const label = expanded ? 'Hide all schematics' : 'Show all schematics';
-      allPropertiesToggle.setAttribute('aria-label', label);
-      allPropertiesToggle.title = label;
-      if (expanded) showProperty(null);
-    });
-
     const PAGE_SIZE = 20;
     const datasetFilter = document.getElementById('dataset-filter');
     const typeFilter = document.getElementById('type-filter');

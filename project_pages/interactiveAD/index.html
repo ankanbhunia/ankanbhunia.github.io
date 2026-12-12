@@ -96,7 +96,7 @@
     <section>
       <h2>Method</h2>
       <h3>Motion Prior Network</h3>
-      <p>Our motion prior <var>Ψ</var> is trained to predict the expected normal rigid motion from a partial point cloud observation <var>S</var> and an action <var>a</var> (parameterized by its position <var>p</var> and direction <var>u</var>). The network is trained using a large set of action-motion interaction pairs, generated in simulation from normal objects. We implement <var>Ψ</var> as a deep neural network comprising a backbone feature encoder and two decoders for motion estimation and segmentation respectively.</p>
+      <p>Our motion prior <var>Ψ</var> serves as a <strong>world model</strong> for object interactions. It learns a <strong>dynamics model</strong> from action–motion pairs generated in a physics simulator using objects without anomalies. Given a partial point cloud <var>S</var> and an action <var>a</var> specified by its contact position <var>p</var> and direction <var>u</var>, the network predicts which part should move and its expected rigid transformation. A shared feature encoder feeds two decoders, one for motion estimation and one for part segmentation.</p>
       <img class="diagram" src="assets/method.png" alt="InteractiveAD motion prior network and anomaly detection workflow" loading="lazy">
       <p>At inference time, the model generates an anticipated motion trajectory by sequentially applying the learned motion prior <var>Ψ</var>. The same action sequence is executed on the actual object by an agent (e.g., a robotic arm), and the observed trajectory is recorded. Comparing the anticipated and observed motions enables AD based on motion discrepancies.</p>
       <h3>Training Data Generation</h3>
