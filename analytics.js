@@ -1,21 +1,52 @@
 ;(() => {
   const key = 'portfolio-analytics-v1'
+  const control = document.querySelector('[data-analytics] select')
+  let mode
+  try {
+    const blocked =
+      navigator.globalPrivacyControl || navigator.doNotTrack === '1'
+    mode = blocked ? 'off' : (localStorage.getItem(key) ?? 'count')
+    if (control) {
+      control.disabled = !!blocked
+      control.value = mode
+      control.addEventListener('change', () => {
+        mode = control.value
+        localStorage.setItem(key, mode)
+        sessionStorage.removeItem(key)
+        location.reload()
+      })
+    }
+  } catch {
+    return
+  }
+  if (window.portfolioTracking || mode === 'off') return
+  window.portfolioTracking = true
+  const page = location.pathname
+    .replace(/^\/project_pages\//, '/')
+    .replace(/index\.html$/, '')
+  if (mode === 'count') {
+    fetch('https://collect.ankanbhunia.workers.dev/', {
+      method: 'POST',
+      body: JSON.stringify({ count: true, page }),
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      keepalive: true,
+    }).catch(() => {})
+    return
+  }
   function allowed() {
     try {
       return (
+        ['session', 'page'].includes(mode) &&
+        localStorage.getItem(key) === mode &&
         !navigator.globalPrivacyControl &&
-        navigator.doNotTrack !== '1' &&
-        ['session', 'page'].includes(localStorage.getItem(key))
+        navigator.doNotTrack !== '1'
       )
     } catch {
       return false
     }
   }
-  if (window.portfolioTracking || !allowed() || !crypto.randomUUID) return
-  window.portfolioTracking = true
-  const page = location.pathname
-    .replace(/^\/project_pages\//, '/')
-    .replace(/index\.html$/, '')
+  if (!allowed() || !crypto.randomUUID) return
   const id = crypto.randomUUID()
   let sid = id,
     navigated = false
@@ -169,7 +200,7 @@
     if (!/^https?:$/.test(a.protocol)) return
     const host = a.hostname
     const cv = /resume|\bcv\b/i.test(a.pathname + ' ' + a.textContent.trim())
-    if (a.pathname === '/analytics-privacy.html') return
+    if (a.closest('[data-analytics]')) return
     if (host !== location.hostname) record('outbound')
     if (/\.pdf$/i.test(a.pathname)) record('pdf')
     if (cv) record('cv')
